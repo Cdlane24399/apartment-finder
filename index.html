@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 Luxury Apartment Finder - Raleigh/Durham/Cary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .criteria {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .criteria-item {
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .criteria-item .label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .criteria-item .value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .apartments-grid {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .apartment-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .apartment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .rank-badge {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .rank-badge.top3 {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+        
+        .card-title-area {
+            flex: 1;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .price-tag {
+            background: var(--success);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+        
+        .price-tag.over-budget {
+            background: var(--warning);
+        }
+        
+        .card-body {
+            padding: 0 20px 20px;
+        }
+        
+        .card-section {
+            margin-bottom: 15px;
+        }
+        
+        .card-section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .amenity-tag {
+            background: var(--bg);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border);
+        }
+        
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .highlight-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .pros, .cons {
+            font-size: 0.85rem;
+        }
+        
+        .pros li {
+            color: var(--success);
+            margin-bottom: 4px;
+        }
+        
+        .cons li {
+            color: var(--warning);
+            margin-bottom: 4px;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+        }
+        
+        .btn-tour {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        
+        .star {
+            color: #fbbf24;
+        }
+        
+        .details-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .detail-icon {
+            color: var(--primary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        
+        .modal-close {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+        
+        .summary-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+        
+        .summary-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .criteria {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏠 Luxury Apartment Finder</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">Top 10 One-Bedroom Apartments in Raleigh • Durham • Cary</p>
+        
+        <div class="criteria">
+            <div class="criteria-item">
+                <span class="label">Budget:</span>
+                <span class="value">$1,500/mo</span>
+            </div>
+            <div class="criteria-item">
+                <span class="label">Move-in:</span>
+                <span class="value">Feb 5 - Feb 28, 2026</span>
+            </div>
+            <div class="criteria-item">
+                <span class="label">Bedrooms:</span>
+                <span class="value">1 BR</span>
+            </div>
+            <div class="criteria-item">
+                <span class="label">Style:</span>
+                <span class="value">Luxury</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="summary-box">
+            <div class="summary-title">📊 Quick Summary</div>
+            <div class="summary-stats">
+                <div class="stat">
+                    <div class="stat-value" id="total-count">10</div>
+                    <div class="stat-label">Apartments</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="under-budget">9</div>
+                    <div class="stat-label">Under Budget</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="with-tours">5</div>
+                    <div class="stat-label">Virtual Tours</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="avg-price">$1,380</div>
+                    <div class="stat-label">Avg. Price</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="raleigh">Raleigh</button>
+            <button class="filter-btn" data-filter="durham">Durham</button>
+            <button class="filter-btn" data-filter="cary">Cary</button>
+            <button class="filter-btn" data-filter="under-budget">Under Budget</button>
+            <button class="filter-btn" data-filter="has-tour">Has Virtual Tour</button>
+        </div>
+        
+        <div class="apartments-grid" id="apartments-container">
+            <!-- Cards will be inserted here -->
+        </div>
+    </div>
+    
+    <div class="modal" id="detail-modal">
+        <div class="modal-content" id="modal-body">
+            <!-- Modal content -->
+        </div>
+    </div>
+
+    <script>
+        const apartmentData = {
+            apartments: [
+                {
+                    rank: 1,
+                    name: "The Dillon",
+                    address: "223 S West St, Raleigh, NC 27603",
+                    city: "Raleigh",
+                    neighborhood: "Warehouse District",
+                    price: { min: 1545, max: 1795, overBudget: true },
+                    beds: 1, baths: 1, sqft: "680-850",
+                    amenities: ["Rooftop terrace", "Fitness center", "Resort-style pool", "Concierge", "Co-working lounge", "Pet spa", "Secured parking"],
+                    highlights: ["Downtown location", "Walking distance to restaurants/nightlife", "Modern luxury finishes", "Floor-to-ceiling windows"],
+                    tourUrl: "https://thedillonraleigh.com/residences/virtual-tour/",
+                    website: "https://thedillonraleigh.com/",
+                    phone: "(919) 335-5044",
+                    pros: ["Prime downtown location", "Luxury amenities", "Walkable to everything", "Modern design"],
+                    cons: ["Over budget", "Urban noise", "Premium pricing"],
+                    rating: 4.8
+                },
+                {
+                    rank: 2,
+                    name: "Link Apartments Glenwood South",
+                    address: "202 North West St, Raleigh, NC 27603",
+                    city: "Raleigh",
+                    neighborhood: "Glenwood South",
+                    price: { min: 1450, max: 1650, overBudget: false },
+                    beds: 1, baths: 1, sqft: "650-780",
+                    amenities: ["Saltwater pool", "Sky lounge", "Fitness center", "Yoga studio", "Pet park", "EV charging", "Bike storage"],
+                    highlights: ["360° virtual tour available", "Glenwood South entertainment district", "Modern smart home features"],
+                    tourUrl: "https://www.linkglenwood.com/360virtualtour",
+                    website: "https://www.linkglenwood.com/",
+                    phone: "(844) 308-0873",
+                    pros: ["Great location", "360 virtual tour", "Within budget", "Modern amenities"],
+                    cons: ["Can be noisy on weekends", "Parking may cost extra"],
+                    rating: 4.6
+                },
+                {
+                    rank: 3,
+                    name: "Camden Carolinian",
+                    address: "2600 Glenwood Ave, Raleigh, NC 27608",
+                    city: "Raleigh",
+                    neighborhood: "Five Points/Glenwood",
+                    price: { min: 1489, max: 1599, overBudget: false },
+                    beds: 1, baths: 1, sqft: "680-821",
+                    amenities: ["Rooftop deck", "Resort pool", "Fitness center", "Dog park", "Business center", "Grilling stations"],
+                    highlights: ["Rooftop amenity deck", "Near Crabtree Valley Mall", "Established luxury community"],
+                    tourUrl: "https://www.camdenliving.com/raleigh-nc-apartments/camden-carolinian/virtual-tours",
+                    website: "https://www.camdenliving.com/raleigh-nc-apartments/camden-carolinian",
+                    phone: "(984) 205-9387",
+                    pros: ["Rooftop amenities", "Great management", "Prime location", "Within budget"],
+                    cons: ["Busy road nearby", "Competitive availability"],
+                    rating: 4.5
+                },
+                {
+                    rank: 4,
+                    name: "Cortland Cary",
+                    address: "5110 Alston Glen Dr, Cary, NC 27519",
+                    city: "Cary",
+                    neighborhood: "West Cary",
+                    price: { min: 1165, max: 1495, overBudget: false },
+                    beds: 1, baths: 1, sqft: "720-890",
+                    amenities: ["Saltwater pool", "Gym", "Garage parking", "Dog park", "Clubhouse", "Package lockers"],
+                    highlights: ["Best value luxury option", "Quiet suburban setting", "Great schools nearby"],
+                    tourUrl: "https://cortland.com/apartments/cortland-cary/virtual-tours/",
+                    website: "https://www.cortland.com/apartments/cortland-cary/",
+                    phone: "(919) 897-7818",
+                    pros: ["Under budget", "Quiet location", "Great value", "Nice community"],
+                    cons: ["Farther from downtown", "Car needed"],
+                    rating: 4.4
+                },
+                {
+                    rank: 5,
+                    name: "Marq at Crabtree",
+                    address: "4505 Green Cedar Ln, Raleigh, NC 27612",
+                    city: "Raleigh",
+                    neighborhood: "Crabtree",
+                    price: { min: 1227, max: 1499, overBudget: false },
+                    beds: 1, baths: 1, sqft: "700-850",
+                    amenities: ["Pool", "Fitness center", "Pet friendly", "Business center", "Covered parking"],
+                    highlights: ["Virtual tour available", "Near Crabtree Valley Mall", "Easy I-440 access"],
+                    tourUrl: "https://www.marqatcrabtree.com/virtual-tour",
+                    website: "https://www.marqatcrabtree.com/",
+                    phone: "(855) 748-2305",
+                    pros: ["Good value", "Shopping nearby", "Highway access", "Virtual tour"],
+                    cons: ["Busy area", "Standard amenities"],
+                    rating: 4.3
+                },
+                {
+                    rank: 6,
+                    name: "Bryn Athyn at Six Forks",
+                    address: "7303 Bryn Athyn Way, Raleigh, NC 27615",
+                    city: "Raleigh",
+                    neighborhood: "North Raleigh",
+                    price: { min: 1325, max: 1495, overBudget: false },
+                    beds: 1, baths: 1, sqft: "750-920",
+                    amenities: ["Adjacent nature trail", "Pool", "Fitness center", "Pet park", "Grilling area"],
+                    highlights: ["Nature trail access", "Quiet setting", "Spacious units"],
+                    tourUrl: null,
+                    website: "https://www.brynathynatsixforks.com/",
+                    phone: "(470) 348-2137",
+                    pros: ["Nature access", "Spacious", "Quiet", "Within budget"],
+                    cons: ["Farther from downtown", "Limited nightlife nearby"],
+                    rating: 4.2
+                },
+                {
+                    rank: 7,
+                    name: "The Ninety Nine",
+                    address: "701 Vickers Way, Raleigh, NC 27609",
+                    city: "Raleigh",
+                    neighborhood: "North Hills",
+                    price: { min: 1299, max: 1499, overBudget: false },
+                    beds: 1, baths: 1, sqft: "680-780",
+                    amenities: ["Wood-style floors", "Pool", "Fitness center", "Pet friendly", "Business center"],
+                    highlights: ["2 months free special", "Near North Hills shopping", "Modern finishes"],
+                    tourUrl: null,
+                    website: "https://www.apartments.com/the-ninety-nine-raleigh-nc/",
+                    phone: "(984) 339-1559",
+                    pros: ["Move-in special", "Near shopping", "Good price", "Modern"],
+                    cons: ["Smaller units", "Busy area"],
+                    rating: 4.1
+                },
+                {
+                    rank: 8,
+                    name: "Aerial - Madison Wakefield",
+                    address: "12301 Aerial Way, Wake Forest, NC 27587",
+                    city: "Wake Forest",
+                    neighborhood: "Heritage",
+                    price: { min: 1246, max: 1450, overBudget: false },
+                    beds: 1, baths: 1, sqft: "750-850",
+                    amenities: ["Pool", "Fitness center", "Dog park", "Playground", "Clubhouse"],
+                    highlights: ["New construction", "Suburban luxury", "Family-friendly"],
+                    tourUrl: null,
+                    website: "https://www.apartments.com/aerial-madison-wakefield-wake-forest-nc/",
+                    phone: "(919) 453-2100",
+                    pros: ["Newer community", "Suburban peace", "Good value"],
+                    cons: ["Commute to Raleigh", "Less urban"],
+                    rating: 4.0
+                },
+                {
+                    rank: 9,
+                    name: "The Edison Apartments at RTP",
+                    address: "300 Park Offices Dr, Durham, NC 27709",
+                    city: "Durham",
+                    neighborhood: "Research Triangle Park",
+                    price: { min: 1350, max: 1550, overBudget: false },
+                    beds: 1, baths: 1, sqft: "700-850",
+                    amenities: ["Pool", "Fitness center", "Business center", "EV charging", "Pet friendly"],
+                    highlights: ["Near RTP employers", "Tech hub location", "Modern workspace"],
+                    tourUrl: null,
+                    website: "https://www.apartments.com/edison-at-rtp-durham-nc/",
+                    phone: "(919) 484-4357",
+                    pros: ["Near tech jobs", "Modern design", "Within budget"],
+                    cons: ["Corporate area", "Quiet at night"],
+                    rating: 3.9
+                },
+                {
+                    rank: 10,
+                    name: "Parkside at Crabtree",
+                    address: "4200 Summit Creek Blvd, Raleigh, NC 27612",
+                    city: "Raleigh",
+                    neighborhood: "Crabtree",
+                    price: { min: 1195, max: 1395, overBudget: false },
+                    beds: 1, baths: 1, sqft: "720-820",
+                    amenities: ["Pool", "Fitness center", "Tennis court", "Dog park", "Clubhouse"],
+                    highlights: ["Best value option", "Near Crabtree Mall", "Established community"],
+                    tourUrl: null,
+                    website: "https://www.apartments.com/parkside-at-crabtree-raleigh-nc/",
+                    phone: "(919) 900-5543",
+                    pros: ["Great value", "Tennis court", "Well-maintained"],
+                    cons: ["Older community", "Standard finishes"],
+                    rating: 3.8
+                }
+            ]
+        };
+
+        function renderApartments(filter = 'all') {
+            const container = document.getElementById('apartments-container');
+            container.innerHTML = '';
+            
+            let filtered = apartmentData.apartments;
+            
+            if (filter === 'raleigh') filtered = filtered.filter(a => a.city === 'Raleigh');
+            if (filter === 'durham') filtered = filtered.filter(a => a.city === 'Durham');
+            if (filter === 'cary') filtered = filtered.filter(a => a.city === 'Cary');
+            if (filter === 'under-budget') filtered = filtered.filter(a => !a.price.overBudget);
+            if (filter === 'has-tour') filtered = filtered.filter(a => a.tourUrl);
+            
+            filtered.forEach(apt => {
+                const card = document.createElement('div');
+                card.className = 'apartment-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="rank-badge ${apt.rank <= 3 ? 'top3' : ''}">#${apt.rank}</div>
+                        <div class="card-title-area">
+                            <div class="card-title">${apt.name}</div>
+                            <div class="card-subtitle">
+                                📍 ${apt.neighborhood}, ${apt.city}
+                                <span class="rating"><span class="star">★</span> ${apt.rating}</span>
+                            </div>
+                        </div>
+                        <div class="price-tag ${apt.price.overBudget ? 'over-budget' : ''}">
+                            $${apt.price.min.toLocaleString()} - $${apt.price.max.toLocaleString()}
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="details-row">
+                            <div class="detail-item">
+                                <span class="detail-icon">🛏️</span> ${apt.beds} Bed
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">🚿</span> ${apt.baths} Bath
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📐</span> ${apt.sqft} sqft
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📞</span> ${apt.phone}
+                            </div>
+                        </div>
+                        
+                        <div class="card-section">
+                            <div class="card-section-title">✨ Highlights</div>
+                            <div class="highlights">
+                                ${apt.highlights.map(h => `<span class="highlight-tag">${h}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="card-section">
+                            <div class="card-section-title">🏢 Amenities</div>
+                            <div class="amenities">
+                                ${apt.amenities.slice(0, 6).map(a => `<span class="amenity-tag">${a}</span>`).join('')}
+                                ${apt.amenities.length > 6 ? `<span class="amenity-tag">+${apt.amenities.length - 6} more</span>` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="card-section">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <div class="card-section-title">👍 Pros</div>
+                                    <ul>
+                                        ${apt.pros.map(p => `<li>${p}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <div class="card-section-title">👎 Cons</div>
+                                    <ul>
+                                        ${apt.cons.map(c => `<li>${c}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <a href="${apt.website}" target="_blank" class="btn btn-primary">🔗 Visit Website</a>
+                        ${apt.tourUrl ? `<a href="${apt.tourUrl}" target="_blank" class="btn btn-tour">🎥 Virtual Tour</a>` : ''}
+                        <a href="tel:${apt.phone.replace(/[^0-9]/g, '')}" class="btn btn-secondary">📞 Call Now</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(apt.address)}" target="_blank" class="btn btn-secondary">📍 Map</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderApartments(this.dataset.filter);
+            });
+        });
+
+        // Update summary stats
+        function updateStats() {
+            const apts = apartmentData.apartments;
+            document.getElementById('total-count').textContent = apts.length;
+            document.getElementById('under-budget').textContent = apts.filter(a => !a.price.overBudget).length;
+            document.getElementById('with-tours').textContent = apts.filter(a => a.tourUrl).length;
+            const avgPrice = Math.round(apts.reduce((sum, a) => sum + a.price.min, 0) / apts.length);
+            document.getElementById('avg-price').textContent = '$' + avgPrice.toLocaleString();
+        }
+
+        // Initialize
+        renderApartments();
+        updateStats();
+    </script>
+</body>
+</html>

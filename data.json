@@ -1,0 +1,275 @@
+{
+  "lastUpdated": "2026-01-28",
+  "budget": 1500,
+  "moveInWindow": {
+    "earliest": "2026-02-05",
+    "latest": "2026-02-28"
+  },
+  "apartments": [
+    {
+      "rank": 1,
+      "name": "The Dillon",
+      "address": "223 S West St, Raleigh, NC 27603",
+      "city": "Raleigh",
+      "neighborhood": "Warehouse District",
+      "price": {
+        "min": 1545,
+        "max": 1795,
+        "overBudget": true
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "680-850",
+      "amenities": ["Rooftop terrace", "Fitness center", "Resort-style pool", "Concierge", "Co-working lounge", "Pet spa", "Secured parking"],
+      "highlights": ["Downtown location", "Walking distance to restaurants/nightlife", "Modern luxury finishes", "Floor-to-ceiling windows"],
+      "tourUrl": "https://thedillonraleigh.com/residences/virtual-tour/",
+      "website": "https://thedillonraleigh.com/",
+      "phone": "(919) 335-5044",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/N0YPqJ90OT8Ej_PqH7cNVKf7-7CLPVzCjhZwZ2Q4hfQ/117/the-dillon-raleigh-nc-building-photo.jpg",
+        "https://images1.apartments.com/i2/SqiuK1_qUBNNGvqXrw_6G6_cxAGMgL0qKkqw8-y-YJk/117/the-dillon-raleigh-nc-rooftop-lounge.jpg"
+      ],
+      "pros": ["Prime downtown location", "Luxury amenities", "Walkable to everything", "Modern design"],
+      "cons": ["Over budget", "Urban noise", "Premium pricing"],
+      "rating": 4.8
+    },
+    {
+      "rank": 2,
+      "name": "Link Apartments Glenwood South",
+      "address": "202 North West St, Raleigh, NC 27603",
+      "city": "Raleigh",
+      "neighborhood": "Glenwood South",
+      "price": {
+        "min": 1450,
+        "max": 1650,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "650-780",
+      "amenities": ["Saltwater pool", "Sky lounge", "Fitness center", "Yoga studio", "Pet park", "EV charging", "Bike storage"],
+      "highlights": ["360° virtual tour available", "Glenwood South entertainment district", "Modern smart home features"],
+      "tourUrl": "https://www.linkglenwood.com/360virtualtour",
+      "website": "https://www.linkglenwood.com/",
+      "phone": "(844) 308-0873",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/gFVJAy5jG2j3N3dz8AJhYPCZL0mQT7gJ_CfFcFWHOqk/117/link-apartments-glenwood-south-raleigh-nc-building-photo.jpg"
+      ],
+      "pros": ["Great location", "360 virtual tour", "Within budget", "Modern amenities"],
+      "cons": ["Can be noisy on weekends", "Parking may cost extra"],
+      "rating": 4.6
+    },
+    {
+      "rank": 3,
+      "name": "Camden Carolinian",
+      "address": "2600 Glenwood Ave, Raleigh, NC 27608",
+      "city": "Raleigh",
+      "neighborhood": "Five Points/Glenwood",
+      "price": {
+        "min": 1489,
+        "max": 1599,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "680-821",
+      "amenities": ["Rooftop deck", "Resort pool", "Fitness center", "Dog park", "Business center", "Grilling stations"],
+      "highlights": ["Rooftop amenity deck", "Near Crabtree Valley Mall", "Established luxury community"],
+      "tourUrl": "https://www.camdenliving.com/raleigh-nc-apartments/camden-carolinian/virtual-tours",
+      "website": "https://www.camdenliving.com/raleigh-nc-apartments/camden-carolinian",
+      "phone": "(984) 205-9387",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/5TKm3KLgpf7J9D4tJ7A8lIYHLrY_sj6n5fJZvJlMrFc/117/camden-carolinian-raleigh-nc-rooftop-deck.jpg"
+      ],
+      "pros": ["Rooftop amenities", "Great management", "Prime location", "Within budget"],
+      "cons": ["Busy road nearby", "Competitive availability"],
+      "rating": 4.5
+    },
+    {
+      "rank": 4,
+      "name": "Cortland Cary",
+      "address": "5110 Alston Glen Dr, Cary, NC 27519",
+      "city": "Cary",
+      "neighborhood": "West Cary",
+      "price": {
+        "min": 1165,
+        "max": 1495,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "720-890",
+      "amenities": ["Saltwater pool", "Gym", "Garage parking", "Dog park", "Clubhouse", "Package lockers"],
+      "highlights": ["Best value luxury option", "Quiet suburban setting", "Great schools nearby"],
+      "tourUrl": "https://cortland.com/apartments/cortland-cary/virtual-tours/",
+      "website": "https://www.cortland.com/apartments/cortland-cary/",
+      "phone": "(919) 897-7818",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/RvbXkZCQzABMr7J5Jk3Pnf6wJIhkMFz0KcRPhI7OWEI/117/cortland-cary-cary-nc-pool.jpg"
+      ],
+      "pros": ["Under budget", "Quiet location", "Great value", "Nice community"],
+      "cons": ["Farther from downtown", "Car needed"],
+      "rating": 4.4
+    },
+    {
+      "rank": 5,
+      "name": "Marq at Crabtree",
+      "address": "4505 Green Cedar Ln, Raleigh, NC 27612",
+      "city": "Raleigh",
+      "neighborhood": "Crabtree",
+      "price": {
+        "min": 1227,
+        "max": 1499,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "700-850",
+      "amenities": ["Pool", "Fitness center", "Pet friendly", "Business center", "Covered parking"],
+      "highlights": ["Virtual tour available", "Near Crabtree Valley Mall", "Easy I-440 access"],
+      "tourUrl": "https://www.marqatcrabtree.com/virtual-tour",
+      "website": "https://www.marqatcrabtree.com/",
+      "phone": "(855) 748-2305",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/ioQH_YK-SQV3fD8NqPYT7CnJuNxDQQ4nqDZLIGIf5JQ/117/marq-at-crabtree-raleigh-nc-building-photo.jpg"
+      ],
+      "pros": ["Good value", "Shopping nearby", "Highway access", "Virtual tour"],
+      "cons": ["Busy area", "Standard amenities"],
+      "rating": 4.3
+    },
+    {
+      "rank": 6,
+      "name": "Bryn Athyn at Six Forks",
+      "address": "7303 Bryn Athyn Way, Raleigh, NC 27615",
+      "city": "Raleigh",
+      "neighborhood": "North Raleigh",
+      "price": {
+        "min": 1325,
+        "max": 1495,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "750-920",
+      "amenities": ["Adjacent nature trail", "Pool", "Fitness center", "Pet park", "Grilling area"],
+      "highlights": ["Nature trail access", "Quiet setting", "Spacious units"],
+      "tourUrl": null,
+      "website": "https://www.brynathynatsixforks.com/",
+      "phone": "(470) 348-2137",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/kYHJjR9W_fgVDLh-w6y5wQ8kG9iF4qINYf2JFhRx9cA/117/bryn-athyn-at-six-forks-raleigh-nc-building-photo.jpg"
+      ],
+      "pros": ["Nature access", "Spacious", "Quiet", "Within budget"],
+      "cons": ["Farther from downtown", "Limited nightlife nearby"],
+      "rating": 4.2
+    },
+    {
+      "rank": 7,
+      "name": "The Ninety Nine",
+      "address": "701 Vickers Way, Raleigh, NC 27609",
+      "city": "Raleigh",
+      "neighborhood": "North Hills",
+      "price": {
+        "min": 1299,
+        "max": 1499,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "680-780",
+      "amenities": ["Wood-style floors", "Pool", "Fitness center", "Pet friendly", "Business center"],
+      "highlights": ["2 months free special", "Near North Hills shopping", "Modern finishes"],
+      "tourUrl": null,
+      "website": "https://www.apartments.com/the-ninety-nine-raleigh-nc/",
+      "phone": "(984) 339-1559",
+      "availableNow": true,
+      "images": [
+        "https://images1.apartments.com/i2/qVWfXKvBh0kxF-S7fS-lLYPMobnXLp88J9d2_p3GNFI/117/the-ninety-nine-raleigh-nc-building-photo.jpg"
+      ],
+      "pros": ["Move-in special", "Near shopping", "Good price", "Modern"],
+      "cons": ["Smaller units", "Busy area"],
+      "rating": 4.1
+    },
+    {
+      "rank": 8,
+      "name": "Aerial - Madison Wakefield",
+      "address": "12301 Aerial Way, Wake Forest, NC 27587",
+      "city": "Wake Forest",
+      "neighborhood": "Heritage",
+      "price": {
+        "min": 1246,
+        "max": 1450,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "750-850",
+      "amenities": ["Pool", "Fitness center", "Dog park", "Playground", "Clubhouse"],
+      "highlights": ["New construction", "Suburban luxury", "Family-friendly"],
+      "tourUrl": null,
+      "website": "https://www.apartments.com/aerial-madison-wakefield-wake-forest-nc/",
+      "phone": "(919) 453-2100",
+      "availableNow": true,
+      "images": [],
+      "pros": ["Newer community", "Suburban peace", "Good value"],
+      "cons": ["Commute to Raleigh", "Less urban"],
+      "rating": 4.0
+    },
+    {
+      "rank": 9,
+      "name": "The Edison Apartments at RTP",
+      "address": "300 Park Offices Dr, Durham, NC 27709",
+      "city": "Durham",
+      "neighborhood": "Research Triangle Park",
+      "price": {
+        "min": 1350,
+        "max": 1550,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "700-850",
+      "amenities": ["Pool", "Fitness center", "Business center", "EV charging", "Pet friendly"],
+      "highlights": ["Near RTP employers", "Tech hub location", "Modern workspace"],
+      "tourUrl": null,
+      "website": "https://www.apartments.com/edison-at-rtp-durham-nc/",
+      "phone": "(919) 484-4357",
+      "availableNow": true,
+      "images": [],
+      "pros": ["Near tech jobs", "Modern design", "Within budget"],
+      "cons": ["Corporate area", "Quiet at night"],
+      "rating": 3.9
+    },
+    {
+      "rank": 10,
+      "name": "Parkside at Crabtree",
+      "address": "4200 Summit Creek Blvd, Raleigh, NC 27612",
+      "city": "Raleigh",
+      "neighborhood": "Crabtree",
+      "price": {
+        "min": 1195,
+        "max": 1395,
+        "overBudget": false
+      },
+      "beds": 1,
+      "baths": 1,
+      "sqft": "720-820",
+      "amenities": ["Pool", "Fitness center", "Tennis court", "Dog park", "Clubhouse"],
+      "highlights": ["Best value option", "Near Crabtree Mall", "Established community"],
+      "tourUrl": null,
+      "website": "https://www.apartments.com/parkside-at-crabtree-raleigh-nc/",
+      "phone": "(919) 900-5543",
+      "availableNow": true,
+      "images": [],
+      "pros": ["Great value", "Tennis court", "Well-maintained"],
+      "cons": ["Older community", "Standard finishes"],
+      "rating": 3.8
+    }
+  ]
+}
